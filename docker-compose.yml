@@ -27,3 +27,5 @@ services:
       - 'config:/hass-config'
     environment:
       - HC_BASEPATH=/hass-config
+  balena-node-red-amd64:
+    image: bh.cr/balenalabs/balena-node-red-amd64
