@@ -36,6 +36,8 @@ services:
       - TZ=America/Los_Angeles
     ports:
       - "1880:1880"
+    volumes:
+      - 'config:/node-red-config'      
   shelly-manager-api:
     image: ghcr.io/jfmlima/shelly-manager-api:latest
     #network_mode: "host" # optional, but if you mDNS please uncomment it
@@ -60,5 +62,4 @@ services:
       - VITE_BASE_API_URL=http://localhost:8000
     depends_on:
       - shelly-manager-api
-    volumes:
-      - 'config:/node-red-config'
+
