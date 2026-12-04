@@ -44,7 +44,7 @@ services:
     environment:
       - HOST=0.0.0.0
       - PORT=8000
-      - SHELLY_SECRET_KEY=your-generated-key
+      - SHELLY_SECRET_KEY=yQMIm_bBQhc39HCHlFX6zHBYZVtxq3OhokPH2DcxTHg=
       # Scheduled backups run in-process on the API; keep it to one replica.
       # Defaults shown; set SHELLY_BACKUP_SCHEDULER_ENABLED=false to disable.
       - SHELLY_BACKUP_SCHEDULER_ENABLED=true
