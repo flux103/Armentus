@@ -36,4 +36,4 @@ services:
     ports:
       - "1880:1880"
     volumes:
-      - 'node-red-data:/node-red/data'
+      - 'config:/node-red-config'
