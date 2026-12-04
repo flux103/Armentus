@@ -60,8 +60,8 @@ services:
     image: twingate/connector:latest
     restart: unless-stopped
     network_mode: host
-    sysctls:
-      - net.ipv4.ping_group_range="0 2147483647"
+#    sysctls:
+#      - net.ipv4.ping_group_range="0 2147483647"
 #    environment:
 #      - TWINGATE_NETWORK=${TWINGATE_NETWORK}
 #      - TWINGATE_ACCESS_TOKEN=${TWINGATE_ACCESS_TOKEN}
