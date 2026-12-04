@@ -17,7 +17,7 @@ services:
       - "1883:1883"
     restart: always
     volumes:
-      - 'mosquitto:/mosquitto/data'
+      - mosquitto:/mosquitto/data
   hass-configurator:
     image: "causticlab/hass-configurator-docker:latest"
     restart: always
@@ -35,5 +35,29 @@ services:
       - TZ=America/Los_Angeles
     ports:
       - "1880:1880"
+  shelly-manager-api:
+    image: ghcr.io/jfmlima/shelly-manager-api:latest
+    #network_mode: "host" # optional, but if you mDNS please uncomment it
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - SHELLY_SECRET_KEY=your-generated-key
+      # Scheduled backups run in-process on the API; keep it to one replica.
+      # Defaults shown; set SHELLY_BACKUP_SCHEDULER_ENABLED=false to disable.
+      - SHELLY_BACKUP_SCHEDULER_ENABLED=true
+      - SHELLY_BACKUP_POLL_INTERVAL_SECONDS=60
+    volumes:
+      - shelly-manager-data:/data
+
+  shelly-manager-web:
+    image: ghcr.io/jfmlima/shelly-manager-web:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - VITE_BASE_API_URL=http://localhost:8000
+    depends_on:
+      - shelly-manager-api
     volumes:
       - 'config:/node-red-config'
