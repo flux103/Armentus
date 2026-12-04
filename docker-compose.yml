@@ -27,5 +27,13 @@ services:
       - 'config:/hass-config'
     environment:
       - HC_BASEPATH=/hass-config
-  balena-node-red-amd64:
-    image: bh.cr/balenalabs/balena-node-red-amd64
+  node-red:
+    image: nodered/node-red:latest
+    container_name: my-nodered
+    restart: unless-stopped
+    environment:
+      - TZ=America/Los_Angeles
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./node-red-data:/data
