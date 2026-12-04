@@ -42,7 +42,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - HOST=0.0.0.0
+      - HOST=127.0.0.1
       - PORT=8000
       - SHELLY_SECRET_KEY=yQMIm_bBQhc39HCHlFX6zHBYZVtxq3OhokPH2DcxTHg=
       # Scheduled backups run in-process on the API; keep it to one replica.
