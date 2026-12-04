@@ -73,8 +73,8 @@ services:
       # Set by the Home Assistant app only — do not set them here:
       # SHELLYLANMAN_INGRESS, SHELLYLANMAN_INGRESS_FROM, SHELLYLANMAN_MCP_LOCAL
     restart: unless-stopped
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "3"
+    #logging:
+      #driver: json-file
+      #options:
+        #max-size: "10m"
+        #max-file: "3"
