@@ -4,6 +4,7 @@ volumes:
   mosquitto:
   shelly-manager-data:
   node-red-data:    
+  
 services:
   homeassistant:
     build: homeassistant
@@ -13,6 +14,7 @@ services:
     volumes:
       - 'config:/config'
     restart: always
+    
   mqtt:
     build: mqtt
     ports:
@@ -20,6 +22,7 @@ services:
     restart: always
     volumes:
       - mosquitto:/mosquitto/data
+      
   hass-configurator:
     image: "causticlab/hass-configurator-docker:latest"
     restart: always
@@ -29,6 +32,7 @@ services:
       - 'config:/hass-config'
     environment:
       - HC_BASEPATH=/hass-config
+      
   node-red:
     image: nodered/node-red:latest
     container_name: my-nodered
@@ -39,7 +43,7 @@ services:
       - "1880:1880"
     volumes:
       - node-red-data:/data
-    restart: unless-stopped    
+      
   shelly-manager-api:
     image: ghcr.io/jfmlima/shelly-manager-api:latest
     #network_mode: "host" # optional, but if you mDNS please uncomment it
