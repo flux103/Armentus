@@ -2,6 +2,7 @@ version: '2.4'
 volumes:
     config:
     mosquitto:
+    shelly-manager-data:
 services:
   homeassistant:
     build: homeassistant
