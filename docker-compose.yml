@@ -3,7 +3,8 @@ volumes:
   config:
   mosquitto:
   shelly-manager-data:
-  node-red-data:    
+  node-red-data:
+  shldata:
   
 services:
   homeassistant:
@@ -44,28 +45,36 @@ services:
     volumes:
       - node-red-data:/data
       
-  shelly-manager-api:
-    image: ghcr.io/jfmlima/shelly-manager-api:latest
-    #network_mode: "host" # optional, but if you mDNS please uncomment it
-    ports:
-      - "8079:8000"
-    environment:
-      - HOST=0.0.0.0
-      - PORT=8000
-      - SHELLY_SECRET_KEY=yQMIm_bBQhc39HCHlFX6zHBYZVtxq3OhokPH2DcxTHg=
-      # Scheduled backups run in-process on the API; keep it to one replica.
-      # Defaults shown; set SHELLY_BACKUP_SCHEDULER_ENABLED=false to disable.
-      - SHELLY_BACKUP_SCHEDULER_ENABLED=true
-      - SHELLY_BACKUP_POLL_INTERVAL_SECONDS=60
+  shellylanman:
+    image: ghcr.io/wimmme/shellylanman:latest
+    # Only used when you build from a clone of the repository (docker compose up -d --build).
+    build: .
+    container_name: shellylanman
+    network_mode: host
+    # Bridge mode instead (no mDNS discovery; use an IP-range scan): remove
+    # network_mode above and map the port, host port on the left:
+    # ports:
+    #   - "3082:3082"
     volumes:
-      - shelly-manager-data:/data
-
-  shelly-manager-web:
-    image: ghcr.io/jfmlima/shelly-manager-web:latest
-    ports:
-      - "8080:8080"
+      - shldata:/data
     environment:
-      - VITE_BASE_API_URL=http://localhost:8000
-    depends_on:
-      - shelly-manager-api
-
+      - TZ=${TZ:-UTC}                      # time zone of the logs and the UI
+      # Port of the web UI and API (default 3082). Settings → General → Ports
+      # shows it; change it here and run `docker compose up -d`.
+      # - SHELLYLANMAN_PORT=3082
+      # Extra allowed browser origins: the host name(s) of your reverse proxy,
+      # comma separated.
+      # - SHELLYLANMAN_ORIGINS=shelly.example.net
+      # Data directory inside the container (default /data, the volume above).
+      # - SHELLYLANMAN_DATA=/data
+      # Forgotten UI password: uncomment, `docker compose up -d` once (the password
+      # is removed, see the log), comment it out again and `docker compose up -d`.
+      # - SHELLYLANMAN_RESET_PASSWORD=1
+      # Set by the Home Assistant app only — do not set them here:
+      # SHELLYLANMAN_INGRESS, SHELLYLANMAN_INGRESS_FROM, SHELLYLANMAN_MCP_LOCAL
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
