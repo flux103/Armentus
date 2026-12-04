@@ -1,8 +1,9 @@
 version: '2.4'
 volumes:
-    config:
-    mosquitto:
-    shelly-manager-data:
+  config:
+  mosquitto:
+  shelly-manager-data:
+  node-red-data:    
 services:
   homeassistant:
     build: homeassistant
@@ -37,7 +38,8 @@ services:
     ports:
       - "1880:1880"
     volumes:
-      - 'config:/node-red-config'      
+      - node-red-data:/data
+    restart: unless-stopped    
   shelly-manager-api:
     image: ghcr.io/jfmlima/shelly-manager-api:latest
     #network_mode: "host" # optional, but if you mDNS please uncomment it
